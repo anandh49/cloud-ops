@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-source="/home/"${SUDO_USER:-$USER}"/projects/cloud-ops/web/index.html"
+source="/home/"${SUDO_USER:-$USER}"/cloud-ops/web/index.html"
 dest="/var/www/cloud-ops"
 
 if [[ "$EUID" -ne 0 ]]; then
