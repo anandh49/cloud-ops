@@ -26,11 +26,18 @@ nginx -t
 echo "config tested!: ok"
 systemctl reload nginx
 
+if [[ ! -d /var/backups/cloud-ops ]]; then
+mkdir -p /var/backups/cloud-ops
+fi
+
 backup_file="$(date '+%y-%m-%d_%H%M%S').tar.gz"
-tar -czf /var/backups/cloud-ops/"$backup_file" /var/www/cloud-ops/index.html /etc/nginx/conf.d/cloud-ops.conf
+tar -czf /var/backups/cloud-ops/"$backup_file" /var/www/cloud-ops/index.html /etc/nginx/conf.d/cloud-ops/cloud-ops.conf
 if [[ ! -s /var/backups/cloud-ops/"$backup_file" ]]; then
 echo "Backup file not found">&2
 exit 1
 else echo "Backup successful!"
+echo "$(ls -l /var/backups/cloud-ops/)"
 fi
-find /var/backup/cloud-ops -type f -mtime +7 | rm
+
+find /var/backups/cloud-ops -type f -name "*.tar.gz" -mtime +7  -exec rm -r {} \;
+echo "//log files older than 7 days will be removed//"
